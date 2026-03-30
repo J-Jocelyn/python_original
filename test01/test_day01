@@ -1,0 +1,260 @@
+"""
+Python 基础语法示例大全
+可直接运行，适合初学者逐段学习。
+"""
+
+from pathlib import Path
+
+
+def show_title(title):
+    print(f"\n{'=' * 10} {title} {'=' * 10}")
+
+
+# 1. 输出、注释、变量、基本数据类型
+show_title("1. 基本数据类型")
+name = "小明"          # 字符串 str
+age = 18               # 整数 int
+height = 175.5         # 浮点数 float
+is_student = True      # 布尔值 bool
+nothing = None         # 空值 None
+
+print("name =", name)
+print("age =", age)
+print("height =", height)
+print("is_student =", is_student)
+print("nothing =", nothing)
+
+
+# 2. 输入（示例，默认注释避免运行时阻塞）
+show_title("2. 输入示例")
+# user_input = input("请输入你的名字：")
+# print("你好，", user_input)
+print("input() 用于接收用户输入，此处已注释避免阻塞运行。")
+
+
+# 3. 运算符
+show_title("3. 运算符")
+a = 10
+b = 3
+print("加法:", a + b)
+print("减法:", a - b)
+print("乘法:", a * b)
+print("除法:", a / b)
+print("整除:", a // b)
+print("取余:", a % b)
+print("幂运算:", a ** b)
+print("比较运算 a > b:", a > b)
+print("逻辑运算 (a > 5 and b < 5):", a > 5 and b < 5)
+
+
+# 4. 字符串
+show_title("4. 字符串")
+text = "Python基础"
+print("原字符串:", text)
+print("长度:", len(text))
+print("切片 text[0:6]:", text[0:6])
+print("大写:", text.upper())
+print("替换:", text.replace("基础", "语法"))
+print(f"格式化输出：{name} 今年 {age} 岁")
+
+
+# 5. 列表 list
+show_title("5. 列表")
+nums = [1, 2, 3]
+nums.append(4)
+nums.insert(0, 0)
+nums.remove(2)
+print("列表:", nums)
+print("第一个元素:", nums[0])
+print("切片 nums[1:3]:", nums[1:3])
+
+
+# 6. 元组 tuple
+show_title("6. 元组")
+point = (10, 20)
+print("元组:", point)
+print("point[0] =", point[0])
+
+
+# 7. 集合 set
+show_title("7. 集合")
+set_a = {1, 2, 3, 3}
+set_b = {3, 4, 5}
+print("集合自动去重:", set_a)
+print("交集:", set_a & set_b)
+print("并集:", set_a | set_b)
+
+
+# 8. 字典 dict
+show_title("8. 字典")
+student = {"name": "Tom", "age": 20, "score": 95}
+student["city"] = "北京"
+print("字典:", student)
+print("取值 name:", student.get("name"))
+print("所有键:", list(student.keys()))
+print("所有值:", list(student.values()))
+
+
+# 9. 条件判断 if / elif / else
+show_title("9. 条件判断")
+score = 86
+if score >= 90:
+    print("成绩等级：A")
+elif score >= 80:
+    print("成绩等级：B")
+else:
+    print("成绩等级：C")
+
+
+# 10. for 循环
+show_title("10. for 循环")
+for i in range(1, 6):
+    print("for 循环 i =", i)
+
+
+# 11. while 循环、break、continue
+show_title("11. while 循环")
+count = 0
+while count < 5:
+    count += 1
+    if count == 2:
+        print("count == 2，执行 continue")
+        continue
+    if count == 5:
+        print("count == 5，执行 break")
+        break
+    print("while 循环 count =", count)
+
+
+# 12. 函数 def、默认参数、返回值
+show_title("12. 函数")
+def add(x, y=0):
+    return x + y
+
+
+def introduce(name, age):
+    return f"大家好，我叫{name}，今年{age}岁"
+
+
+print("add(3, 5) =", add(3, 5))
+print("add(10) =", add(10))
+print(introduce("小红", 19))
+
+
+# 13. 可变参数 *args 和 **kwargs
+show_title("13. 可变参数")
+def demo_args(*args, **kwargs):
+    print("args =", args)
+    print("kwargs =", kwargs)
+
+
+demo_args(1, 2, 3, name="Lucy", city="Shanghai")
+
+
+# 14. lambda 表达式
+show_title("14. lambda")
+square = lambda x: x * x
+print("square(6) =", square(6))
+
+
+# 15. 列表推导式 / 字典推导式 / 集合推导式
+show_title("15. 推导式")
+squares = [x * x for x in range(6)]
+even_map = {x: x * 2 for x in range(5)}
+even_set = {x for x in range(10) if x % 2 == 0}
+print("列表推导式:", squares)
+print("字典推导式:", even_map)
+print("集合推导式:", even_set)
+
+
+# 16. 成员运算和身份运算
+show_title("16. 成员与身份运算")
+print("3 in nums:", 3 in nums)
+print("'name' in student:", "name" in student)
+x = [1, 2]
+y = x
+z = [1, 2]
+print("x is y:", x is y)
+print("x is z:", x is z)
+
+
+# 17. 异常处理 try / except / else / finally
+show_title("17. 异常处理")
+def safe_divide(x, y):
+    try:
+        result = x / y
+    except ZeroDivisionError as error:
+        print("发生异常:", error)
+    else:
+        print("计算结果:", result)
+    finally:
+        print("finally 代码块总会执行")
+
+
+safe_divide(10, 2)
+safe_divide(10, 0)
+
+
+# 18. 类和对象
+show_title("18. 类和对象")
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return f"{self.name} 发出声音"
+
+
+class Dog(Animal):
+    def speak(self):
+        return f"{self.name}：汪汪汪"
+
+
+dog = Dog("旺财")
+print(dog.speak())
+
+
+# 19. 文件读写
+show_title("19. 文件读写")
+demo_file = Path("demo_python_basic.txt")
+with open(demo_file, "w", encoding="utf-8") as file:
+    file.write("第一行\n第二行")
+
+with open(demo_file, "r", encoding="utf-8") as file:
+    content = file.read()
+    print(content)
+
+if demo_file.exists():
+    demo_file.unlink()
+
+
+# 20. enumerate、zip、pass
+show_title("20. 常用补充语法")
+colors = ["red", "green", "blue"]
+for index, color in enumerate(colors, start=1):
+    print(index, color)
+
+names = ["张三", "李四", "王五"]
+scores = [90, 85, 99]
+for n, s in zip(names, scores):
+    print(f"{n} -> {s}")
+
+if True:
+    pass  # 占位语句，表示先不做任何事
+
+
+# 21. 生成器 yield
+show_title("21. 生成器")
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+
+print("生成器结果:", list(countdown(5)))
+
+
+# 22. 模块入口
+show_title("22. 模块入口")
+if __name__ == "__main__":
+    print("Python 基础语法示例已全部运行完成！")
